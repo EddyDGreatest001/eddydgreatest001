@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eddy Global</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* GLOBAL */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0b0b0b;
+      color: #f5f5f5;
+      line-height: 1.8;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #0b0b0b;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 15px 20px;
+      z-index: 999;
+      border-bottom: 1px solid #2a2a2a;
+      gap: 20px;
+    }
+
+    /* Text-based logo */
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #c9a24d;
+      letter-spacing: 1px;
+    }
+
+    .nav-links { display: flex; gap: 18px; margin-left: auto; z-index: 1000; }
+    .nav-links a { color: #f5f5f5; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #c9a24d; }
+
+    .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; z-index: 1001; }
+    .hamburger div { width: 25px; height: 3px; background: #f5f5f5; transition: 0.3s; }
+
+    @media(max-width: 768px){
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        background: rgba(11,11,11,0.98);
+        height: 100%;
+        width: 220px;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 80px;
+        gap: 30px;
+        transition: 0.3s ease;
+      }
+      .nav-links.active { left: 0; }
+      .hamburger { display: flex; }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 38px;
+      border: 1px solid #c9a24d;
+      color: #c9a24d;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn:hover { background: #c9a24d; color: #0b0b0b; }
+
+    /* SECTIONS */
+    .section { padding: 100px 20px 60px; text-align: center; }
+    .section.hero { padding-top: 160px; } /* avoid header overlap */
+
+    h1 { font-size: 50px; letter-spacing: 2px; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+    h2 { font-size: 32px; margin-bottom: 30px; color: #c9a24d; }
+    p { max-width: 850px; margin: 0 auto 25px; font-size: 17px; }
+    ul { list-style: none; padding: 0; margin-bottom: 25px; }
+    li { margin-bottom: 15px; font-size: 16px; }
+    img { max-width: 92%; border-radius: 12px; margin: 35px 0; }
+    .contact { border-top: 1px solid #2a2a2a; }
+
+    /* FADE-IN ANIMATION */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-in-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FLOATING WHATSAPP BUTTON */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 9999;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .whatsapp-float img {
+      width: 35px;
+      height: 35px;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="hamburger" id="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+    <div class="logo">Eddy Global</div>
+    <nav>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#sales">Sales</a>
+        <a href="#process">Process</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="section hero fade-in-section" id="hero">
+    <h1>Turn Clicks Into Customers</h1>
+    <div style="width:80px;height:2px;background:#c9a24d;margin:20px auto;"></div>
+    <p style="color:#c9a24d;">Helping businesses grow revenue through smart, high-converting ad campaigns.</p>
+    <img src="https://images.unsplash.com/photo-1556761175-129418cb2dfe" alt="Business Advertising Strategy">
+    <a href="https://wa.me/2348169969680" class="btn" target="_blank">Connect</a>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section fade-in-section" id="about">
+    <h2>About Eddy Global</h2>
+    <p>Eddy Global is a personal authority brand focused on strategic advertising designed to help businesses generate consistent and scalable sales.</p>
+    <p>The brand operates with clarity, structure, and a global perspective, helping businesses move from inconsistent results to predictable revenue through paid media systems.</p>
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Marketing Strategy Meeting">
+  </div>
+
+  <!-- SALES & ADS -->
+  <div class="section fade-in-section" id="sales">
+    <h2>Advertising That Drives Sales</h2>
+    <p>Eddy Global builds advertising campaigns that attract the right audience, communicate value clearly, and convert interest into paying customers.</p>
+    <ul>
+      <li>Audience Research & Targeting</li>
+      <li>Sales-Focused Ad Messaging</li>
+      <li>Campaign Structure & Funnel Setup</li>
+      <li>Ongoing Performance Optimization</li>
+    </ul>
+    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984" alt="Digital Advertising Dashboard">
+  </div>
+
+  <!-- PROCESS -->
+  <div class="section fade-in-section" id="process">
+    <h2>A Clear, Professional Process</h2>
+    <p>Businesses trust Eddy Global because of a clear and disciplined process. Nothing is rushed. Nothing is guessed.</p>
+    <ul>
+      <li>Understanding your business and sales goals</li>
+      <li>Building a structured advertising strategy</li>
+      <li>Launching and monitoring campaigns</li>
+      <li>Optimizing for performance and scale</li>
+    </ul>
+    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" alt="Business Growth Planning">
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section fade-in-section" id="testimonials">
+    <h2>What Businesses Say</h2>
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Client Discussion">
+    <p style="font-style: italic;">“Working with Eddy Global brought structure to our advertising. The focus on strategy and sales made a clear difference in our results.”</p>
+    <p style="color:#c9a24d;">— Business Owner</p>
+    <p style="font-style: italic;">“Clear communication, disciplined execution, and measurable progress. Eddy Global understands how advertising should work.”</p>
+    <p style="color:#c9a24d;">— Brand Manager</p>
+    <a href="https://wa.me/2348169969680?text=Hello%20Eddy%20Global,%20I%20am%20interested%20in%20your%20advertising%20services." target="_blank" class="btn">Start the Conversation</a>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section contact fade-in-section" id="contact">
+    <h2>Connect</h2>
+    <p>Eddy Global works with serious businesses ready to invest in structured advertising for measurable sales growth.</p>
+    <p style="color:#c9a24d; font-size:18px;">WhatsApp: 
+      <a href="https://wa.me/2348169969680" style="color:#c9a24d;">+2348169969680</a> | 
+      <a href="https://wa.me/2349022822745" style="color:#c9a24d;">+2349022822745</a>
+    </p>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/2348169969680?text=Hello%20Eddy%20Global,%20I%20am%20interested%20in%20your%20advertising%20services." 
+     target="_blank" class="whatsapp-float">
+    <img src="https://cdn-icons-png.flaticon.com/512/220/220236.png" alt="WhatsApp">
+  </a>
+
+  <!-- JS -->
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+        navLinks.classList.remove('active');
+      }
+    });
+
+    // Fade-in sections on scroll
+    const faders = document.querySelectorAll('.fade-in-section');
+
+    const appearOptions = {
+      threshold: 0.2,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+
+</body>
+</html>
